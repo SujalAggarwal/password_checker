@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VaultCore: A premium real-time Password Strength Checker, Secure Password Generator, and secure Leak Scanner using Have I Been Pwned API.">
+  <title>VaultCore // Advanced Password Security Suite</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- Background Decorative Orbs -->
+  <div class="bg-orb orb-primary"></div>
+  <div class="bg-orb orb-secondary"></div>
+  <div class="bg-orb orb-tertiary"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="logo-text">
+          <h1>Vault<span>Core</span></h1>
+          <p>Security Analysis Suite</p>
+        </div>
+      </div>
+      
+      <!-- Tab Navigation -->
+      <nav class="tab-navigation">
+        <button class="tab-btn active" data-tab="checker-tab">
+          <i class="fa-solid fa-unlock-keyhole"></i>
+          <span>Strength Checker</span>
+        </button>
+        <button class="tab-btn" data-tab="generator-tab">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>Password Generator</span>
+        </button>
+        <button class="tab-btn" data-tab="pwned-tab">
+          <i class="fa-solid fa-mask"></i>
+          <span>Breach Scanner</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="app-content">
+      
+      <!-- TAB 1: STRENGTH CHECKER -->
+      <section id="checker-tab" class="tab-panel active">
+        <div class="panel-layout">
+          <!-- Left Column: Input and Basic Strengths -->
+          <div class="panel-main">
+            <div class="glass-card main-input-card">
+              <div class="card-header">
+                <h2>Analyze Password</h2>
+                <p>Input a password to evaluate its cryptographic strength in real-time.</p>
+              </div>
+              
+              <div class="password-input-wrapper">
+                <input type="password" id="strength-input" placeholder="Type or paste password..." autocomplete="off">
+                <button type="button" id="toggle-strength-visibility" class="input-action-btn" title="Toggle Visibility">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+
+              <!-- Sleek Progress Bar -->
+              <div class="strength-meter-container">
+                <div class="meter-meta">
+                  <span class="meter-label">Security Tier</span>
+                  <span id="strength-status-text" class="status-weak">No Password</span>
+                </div>
+                <div class="meter-track">
+                  <div id="strength-progress" class="meter-fill fill-none"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detailed Advanced Cryptographic Analytics -->
+            <div class="glass-card analytics-card">
+              <h3>Cryptographic Metrics</h3>
+              <div class="metrics-grid">
+                
+                <div class="metric-box">
+                  <div class="metric-icon"><i class="fa-solid fa-calculator"></i></div>
+                  <div class="metric-details">
+                    <span class="metric-title">Entropy</span>
+                    <span id="entropy-value" class="metric-value">0 bits</span>
+                    <span class="metric-desc">Information density</span>
+                  </div>
+                </div>
+
+                <div class="metric-box">
+                  <div class="metric-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+                  <div class="metric-details">
+                    <span class="metric-title">Crack Time (Fast GPU)</span>
+                    <span id="crack-time-gpu" class="metric-value">Instant</span>
+                    <span class="metric-desc">Brute force (100B H/sec)</span>
+                  </div>
+                </div>
+
+                <div class="metric-box">
+                  <div class="metric-icon"><i class="fa-solid fa-globe"></i></div>
+                  <div class="metric-details">
+                    <span class="metric-title">Crack Time (Online)</span>
+                    <span id="crack-time-online" class="metric-value">Instant</span>
+                    <span class="metric-desc">Throttled (100 H/sec)</span>
+                  </div>
+                </div>
+
+                <div class="metric-box">
+                  <div class="metric-icon"><i class="fa-solid fa-font"></i></div>
+                  <div class="metric-details">
+                    <span class="metric-title">Pool Size</span>
+                    <span id="pool-size" class="metric-value">0 chars</span>
+                    <span class="metric-desc">Active character sets</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Checklist requirements -->
+          <div class="panel-sidebar">
+            <div class="glass-card checklist-card">
+              <h3>Complexity Checklist</h3>
+              <p class="section-desc">Ensure your password hits these target rules for minimal robust safety.</p>
+              
+              <ul class="checklist">
+                <li id="req-length" class="checklist-item">
+                  <span class="chk-icon"><i class="fa-solid fa-circle"></i></span>
+                  <span class="chk-text">At least 12 characters</span>
+                </li>
+                <li id="req-upper" class="checklist-item">
+                  <span class="chk-icon"><i class="fa-solid fa-circle"></i></span>
+                  <span class="chk-text">Uppercase letter (A-Z)</span>
+                </li>
+                <li id="req-lower" class="checklist-item">
+                  <span class="chk-icon"><i class="fa-solid fa-circle"></i></span>
+                  <span class="chk-text">Lowercase letter (a-z)</span>
+                </li>
+                <li id="req-number" class="checklist-item">
+                  <span class="chk-icon"><i class="fa-solid fa-circle"></i></span>
+                  <span class="chk-text">Numeric digit (0-9)</span>
+                </li>
+                <li id="req-special" class="checklist-item">
+                  <span class="chk-icon"><i class="fa-solid fa-circle"></i></span>
+                  <span class="chk-text">Special symbol (!@#$%...)</span>
+                </li>
+              </ul>
+
+              <div class="sidebar-tips">
+                <div class="tip-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                <div class="tip-content">
+                  <h4>Security Tip</h4>
+                  <p>Passphrases using 4 or more random words (e.g., <code>correct-horse-battery-staple</code>) are highly secure and much easier to remember than random strings.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PASSWORD GENERATOR -->
+      <section id="generator-tab" class="tab-panel">
+        <div class="panel-layout">
+          <div class="panel-main">
+            <!-- Output screen -->
+            <div class="glass-card generator-output-card">
+              <div class="output-screen-wrapper">
+                <div id="generated-password-display" class="password-display">Click Generate</div>
+                <div class="output-actions">
+                  <button type="button" id="copy-generated-btn" class="output-btn active" title="Copy to Clipboard">
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
+                  <button type="button" id="regenerate-btn" class="output-btn" title="Regenerate Password">
+                    <i class="fa-solid fa-rotate"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="gen-strength-preview">
+                <span>Strength Preview:</span>
+                <span id="gen-strength-badge" class="badge bg-none">Empty</span>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="glass-card generator-controls-card">
+              <h3>Generator Settings</h3>
+              
+              <!-- Slider length -->
+              <div class="slider-control-group">
+                <div class="slider-header">
+                  <span class="control-label">Length</span>
+                  <span id="length-val-display" class="slider-val">16</span>
+                </div>
+                <input type="range" id="gen-length-slider" min="8" max="64" value="16" class="custom-slider">
+              </div>
+
+              <!-- Grid toggles -->
+              <div class="toggles-grid">
+                <label class="toggle-control">
+                  <input type="checkbox" id="gen-opt-upper" checked>
+                  <span class="toggle-indicator"></span>
+                  <span class="toggle-label">Uppercase Letters (A-Z)</span>
+                </label>
+
+                <label class="toggle-control">
+                  <input type="checkbox" id="gen-opt-lower" checked>
+                  <span class="toggle-indicator"></span>
+                  <span class="toggle-label">Lowercase Letters (a-z)</span>
+                </label>
+
+                <label class="toggle-control">
+                  <input type="checkbox" id="gen-opt-numbers" checked>
+                  <span class="toggle-indicator"></span>
+                  <span class="toggle-label">Numeric Digits (0-9)</span>
+                </label>
+
+                <label class="toggle-control">
+                  <input type="checkbox" id="gen-opt-symbols" checked>
+                  <span class="toggle-indicator"></span>
+                  <span class="toggle-label">Special Symbols (!@#$...)</span>
+                </label>
+
+                <label class="toggle-control full-width">
+                  <input type="checkbox" id="gen-opt-ambiguous">
+                  <span class="toggle-indicator"></span>
+                  <span class="toggle-label">Exclude Ambiguous Characters (e.g., <code>1, l, I, 0, O, o</code>)</span>
+                </label>
+              </div>
+
+              <button type="button" id="trigger-generate-btn" class="primary-btn">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Secure Password
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-sidebar">
+            <div class="glass-card instructions-card">
+              <h3>Generator Rules</h3>
+              <p class="section-desc">Quick guide for standard industry compliance settings.</p>
+              
+              <div class="compliance-rules">
+                <div class="rule-row">
+                  <span class="rule-icon info"><i class="fa-solid fa-circle-info"></i></span>
+                  <div class="rule-details">
+                    <h5>NIST Standards</h5>
+                    <p>Minimum 8 characters (12+ recommended). Special characters are optional if length is high.</p>
+                  </div>
+                </div>
+                
+                <div class="rule-row">
+                  <span class="rule-icon success"><i class="fa-solid fa-shield-check"></i></span>
+                  <div class="rule-details">
+                    <h5>PCI-DSS v4.0</h5>
+                    <p>Requires minimum password length of 12 characters containing both numbers and letters.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: BREACH SCANNER -->
+      <section id="pwned-tab" class="tab-panel">
+        <div class="panel-layout">
+          <div class="panel-main">
+            <div class="glass-card pwned-search-card">
+              <div class="card-header">
+                <h2>Have I Been Pwned?</h2>
+                <p>Verify if a password has been leaked in public data breaches. This scanner uses zero-trust privacy mechanisms.</p>
+              </div>
+
+              <div class="pwned-input-group">
+                <div class="password-input-wrapper">
+                  <input type="password" id="pwned-input" placeholder="Enter password to scan..." autocomplete="off">
+                  <button type="button" id="toggle-pwned-visibility" class="input-action-btn" title="Toggle Visibility">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+                <div class="pwned-action-row">
+                  <button type="button" id="scan-password-btn" class="primary-btn">
+                    <i class="fa-solid fa-radar"></i> Scan Password
+                  </button>
+                  <button type="button" id="scan-current-btn" class="secondary-btn">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i> Auto-fill Active Password
+                  </button>
+                </div>
+              </div>
+
+              <!-- Loading Skeleton -->
+              <div id="pwned-loading" class="pwned-status-panel hidden">
+                <div class="scanner-effect"></div>
+                <p><i class="fa-solid fa-spinner fa-spin"></i> Hashing locally and querying anonymized database range...</p>
+              </div>
+
+              <!-- Results Panel -->
+              <div id="pwned-result" class="pwned-status-panel hidden">
+                <!-- Will be dynamically populated via JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-sidebar">
+            <div class="glass-card explanation-card">
+              <h3><i class="fa-solid fa-lock"></i> Zero-Knowledge Policy</h3>
+              <div class="privacy-bullet">
+                <div class="p-num">1</div>
+                <div class="p-txt">
+                  <strong>Local SHA-1 Hashing</strong>
+                  <p>Your password is instantly hashed locally inside your browser (e.g., <code>5baa61e4c9b93...</code>).</p>
+                </div>
+              </div>
+              
+              <div class="privacy-bullet">
+                <div class="p-num">2</div>
+                <div class="p-txt">
+                  <strong>k-Anonymity Range Query</strong>
+                  <p>Only the first 5 characters (<code>5BAA6</code>) are sent to the Have I Been Pwned API. The API cannot know the remaining characters.</p>
+                </div>
+              </div>
+
+              <div class="privacy-bullet">
+                <div class="p-num">3</div>
+                <div class="p-txt">
+                  <strong>Local Matching</strong>
+                  <p>The API responds with all suffixes starting with those 5 characters. We search the list locally. Your password never leaves your machine.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
